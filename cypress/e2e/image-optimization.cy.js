@@ -4,6 +4,7 @@ describe('Image Optimization with Next/Image', () => {
 
         cy.get('#image-optimization').click()
         cy.get('#original').invoke('text').as('originalSize')
+        cy.get('#optimized').should('not.have.value', '0');
         cy.get('#optimized').invoke('text').as('optimizedSize')
         cy.get('@originalSize').then((originalSize) => {
             cy.get('@optimizedSize').then((optimizedSize) => {
